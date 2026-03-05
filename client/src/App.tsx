@@ -40,7 +40,8 @@ function Router() {
         <Route path="/blog/is-implant-painful" component={BlogPost4} />
         <Route path="/blog/braces-duration" component={BlogPost5} />
 
-        <Route path="/ramallah/:slug" component={LocalSEOPage} />
+        <Route path="/ar/:page" component={LocalSEOPage} />
+        <Route path="/he/:page" component={LocalSEOPage} />
 
         <Route component={NotFound} />
       </Switch>

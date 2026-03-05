@@ -1,5 +1,6 @@
 import { useLanguage } from "@/context/LanguageContext";
 import { useRoute, Link } from "wouter";
+import { useEffect } from "react";
 import { SEOHead } from "@/components/SEOHead";
 import { JsonLd, faqSchema, localBusinessSchema } from "@/components/JsonLd";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -9,9 +10,20 @@ import { CheckCircle2, ArrowLeft, HelpCircle, LinkIcon } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { localPages, type LocalPageData } from "./localData";
 
-function LocalSEOPageContent({ pageData }: { pageData: LocalPageData }) {
-  const { lang, t } = useLanguage();
-  const data = pageData[lang];
+export function localPageHref(slug: string, lang: "ar" | "he") {
+  return `/${lang}/${slug}.html`;
+}
+
+function LocalSEOPageContent({ pageData, forceLang }: { pageData: LocalPageData; forceLang: "ar" | "he" }) {
+  const { lang, t, setLang } = useLanguage();
+
+  useEffect(() => {
+    if (lang !== forceLang) {
+      setLang(forceLang);
+    }
+  }, [forceLang, lang, setLang]);
+
+  const data = pageData[forceLang];
 
   const faqSchemaData = faqSchema(
     data.faqs.map((f) => ({ question: f.question, answer: f.answer }))
@@ -22,10 +34,10 @@ function LocalSEOPageContent({ pageData }: { pageData: LocalPageData }) {
       <SEOHead
         title={data.title}
         description={data.metaDescription}
-        path={`/ramallah/${pageData.slug}`}
+        path={`/${forceLang}/${pageData.slug}.html`}
       />
       <JsonLd data={faqSchemaData} />
-      <JsonLd data={localBusinessSchema(lang)} />
+      <JsonLd data={localBusinessSchema(forceLang)} />
 
       <section className="pt-32 pb-4 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <Breadcrumbs
@@ -36,7 +48,7 @@ function LocalSEOPageContent({ pageData }: { pageData: LocalPageData }) {
         />
 
         <div className="inline-block px-4 py-2 bg-accent/10 text-accent font-bold rounded-full mb-6 text-sm" data-testid="local-page-badge">
-          {lang === "ar" ? "رام الله" : "רמאללה"}
+          {forceLang === "ar" ? "رام الله" : "רמאללה"}
         </div>
 
         <h1 className="text-4xl sm:text-5xl font-bold text-primary mb-6" data-testid="local-page-h1">
@@ -66,7 +78,7 @@ function LocalSEOPageContent({ pageData }: { pageData: LocalPageData }) {
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <Card className="p-6 sm:p-8">
           <h2 className="text-2xl font-bold text-primary mb-6" data-testid="practical-points-title">
-            {lang === "ar" ? "نقاط عملية" : "נקודות מעשיות"}
+            {forceLang === "ar" ? "نقاط عملية" : "נקודות מעשיות"}
           </h2>
           <ul className="grid sm:grid-cols-2 gap-4">
             {data.practicalPoints.map((point, i) => (
@@ -122,29 +134,55 @@ function LocalSEOPageContent({ pageData }: { pageData: LocalPageData }) {
         </div>
       </section>
 
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div className="flex items-center gap-3 mb-4">
+          <h3 className="text-lg font-bold text-muted-foreground">
+            {forceLang === "ar" ? "هذه الصفحة متوفرة أيضاً بالعبرية:" : "עמוד זה זמין גם בערבית:"}
+          </h3>
+        </div>
+        <Link
+          href={localPageHref(pageData.slug, forceLang === "ar" ? "he" : "ar")}
+          className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-border font-bold text-primary hover-elevate transition-colors"
+          data-testid="link-alternate-lang"
+        >
+          {forceLang === "ar" ? "עברית" : "العربية"}
+        </Link>
+      </section>
+
       <CTASection />
     </div>
   );
 }
 
 export default function LocalSEOPage() {
-  const [, params] = useRoute("/ramallah/:slug");
-  const slug = params?.slug;
+  const [matchedAr, paramsAr] = useRoute("/ar/:page");
+  const [matchedHe, paramsHe] = useRoute("/he/:page");
 
-  const pageData = localPages.find((p) => p.slug === slug);
+  let slug: string | undefined;
+  let forceLang: "ar" | "he" = "ar";
+
+  if (matchedAr && paramsAr?.page) {
+    slug = paramsAr.page.replace(/\.html$/, "");
+    forceLang = "ar";
+  } else if (matchedHe && paramsHe?.page) {
+    slug = paramsHe.page.replace(/\.html$/, "");
+    forceLang = "he";
+  }
+
+  const pageData = slug ? localPages.find((p) => p.slug === slug) : undefined;
 
   if (!pageData) {
     return (
       <div className="pt-32 pb-24 max-w-4xl mx-auto px-4 text-center">
         <h1 className="text-3xl font-bold text-primary mb-4">
-          Page not found
+          {forceLang === "ar" ? "الصفحة غير موجودة" : "העמוד לא נמצא"}
         </h1>
         <Link href="/" className="text-accent font-bold">
-          Go Home
+          {forceLang === "ar" ? "العودة للرئيسية" : "חזרה לדף הבית"}
         </Link>
       </div>
     );
   }
 
-  return <LocalSEOPageContent pageData={pageData} />;
+  return <LocalSEOPageContent pageData={pageData} forceLang={forceLang} />;
 }

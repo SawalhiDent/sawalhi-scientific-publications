@@ -1,13 +1,14 @@
 import { useLanguage } from "@/context/LanguageContext";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { ArrowLeft, CheckCircle2, Star, Shield, Clock, HeartHandshake, Award, CreditCard, Sparkles, Quote, Info, ChevronDown } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Star, Shield, Clock, HeartHandshake, Award, CreditCard, Sparkles, Quote, Info, ChevronDown, MapPin } from "lucide-react";
 import { SEOHead } from "@/components/SEOHead";
 import { JsonLd, localBusinessSchema, faqSchema, aggregateRatingSchema, reviewSchema } from "@/components/JsonLd";
 import { CTASection } from "@/components/CTASection";
 import { Card } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useMemo } from "react";
+import { localPageHref } from "@/pages/local/LocalSEOPage";
 
 export default function Home() {
   const { t, lang } = useLanguage();
@@ -203,6 +204,41 @@ export default function Home() {
                 {t.learn_more} <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
               </Link>
             </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* LOCAL PAGES LINKS */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <div className="flex items-center justify-center gap-2 mb-4">
+            <MapPin className="w-6 h-6 text-accent" />
+            <h2 className="text-3xl font-bold text-primary" data-testid="text-local-title">
+              {lang === "ar" ? "خدماتنا في رام الله" : "השירותים שלנו ברמאללה"}
+            </h2>
+          </div>
+          <p className="text-muted-foreground">
+            {lang === "ar" ? "اكتشف خدمات طب الأسنان المتخصصة في رام الله" : "גלו את שירותי רפואת השיניים המתמחים ברמאללה"}
+          </p>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+          {[
+            { slug: "dentist-ramallah", label: t.local_dentist },
+            { slug: "dental-clinic-ramallah", label: lang === "ar" ? "عيادة أسنان في رام الله" : "מרפאת שיניים ברמאללה" },
+            { slug: "dental-implants-ramallah", label: lang === "ar" ? "زراعة أسنان في رام الله" : "השתלות שיניים ברמאללה" },
+            { slug: "implant-cost-ramallah", label: lang === "ar" ? "تكلفة زراعة الأسنان" : "עלות השתלת שיניים" },
+            { slug: "orthodontics-ramallah", label: lang === "ar" ? "تقويم أسنان في رام الله" : "יישור שיניים ברמאללה" },
+            { slug: "teeth-whitening-ramallah", label: lang === "ar" ? "تبييض الأسنان في رام الله" : "הלבנת שיניים ברמאללה" },
+          ].map((page, i) => (
+            <Link
+              key={i}
+              href={localPageHref(page.slug, lang)}
+              className="flex items-center gap-2 p-4 rounded-xl border border-border bg-white shadow-sm hover:shadow-md hover:border-accent/30 transition-all"
+              data-testid={`link-local-${i}`}
+            >
+              <ArrowLeft className="w-4 h-4 text-accent shrink-0 rtl:rotate-180" />
+              <span className="font-medium text-sm">{page.label}</span>
+            </Link>
           ))}
         </div>
       </section>

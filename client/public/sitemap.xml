@@ -61,53 +61,147 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+
+  <!-- Arabic Local SEO Pages -->
   <url>
-    <loc>https://sawalhi-dent.replit.app/ramallah/dentist-ramallah</loc>
+    <loc>https://sawalhi-dent.replit.app/ar/dentist-ramallah.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sawalhi-dent.replit.app/ar/dentist-ramallah.html"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://sawalhi-dent.replit.app/he/dentist-ramallah.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sawalhi-dent.replit.app/ramallah/dental-clinic-ramallah</loc>
+    <loc>https://sawalhi-dent.replit.app/ar/dental-clinic-ramallah.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sawalhi-dent.replit.app/ar/dental-clinic-ramallah.html"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://sawalhi-dent.replit.app/he/dental-clinic-ramallah.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sawalhi-dent.replit.app/ramallah/dental-implants-ramallah</loc>
+    <loc>https://sawalhi-dent.replit.app/ar/dental-implants-ramallah.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sawalhi-dent.replit.app/ar/dental-implants-ramallah.html"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://sawalhi-dent.replit.app/he/dental-implants-ramallah.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sawalhi-dent.replit.app/ramallah/implant-cost-ramallah</loc>
+    <loc>https://sawalhi-dent.replit.app/ar/implant-cost-ramallah.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sawalhi-dent.replit.app/ar/implant-cost-ramallah.html"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://sawalhi-dent.replit.app/he/implant-cost-ramallah.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sawalhi-dent.replit.app/ramallah/orthodontics-ramallah</loc>
+    <loc>https://sawalhi-dent.replit.app/ar/orthodontics-ramallah.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sawalhi-dent.replit.app/ar/orthodontics-ramallah.html"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://sawalhi-dent.replit.app/he/orthodontics-ramallah.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sawalhi-dent.replit.app/ramallah/teeth-whitening-ramallah</loc>
+    <loc>https://sawalhi-dent.replit.app/ar/teeth-whitening-ramallah.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sawalhi-dent.replit.app/ar/teeth-whitening-ramallah.html"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://sawalhi-dent.replit.app/he/teeth-whitening-ramallah.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sawalhi-dent.replit.app/ramallah/hollywood-smile-ramallah</loc>
+    <loc>https://sawalhi-dent.replit.app/ar/hollywood-smile-ramallah.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sawalhi-dent.replit.app/ar/hollywood-smile-ramallah.html"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://sawalhi-dent.replit.app/he/hollywood-smile-ramallah.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sawalhi-dent.replit.app/ramallah/root-canal-ramallah</loc>
+    <loc>https://sawalhi-dent.replit.app/ar/root-canal-ramallah.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sawalhi-dent.replit.app/ar/root-canal-ramallah.html"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://sawalhi-dent.replit.app/he/root-canal-ramallah.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sawalhi-dent.replit.app/ramallah/gum-treatment-ramallah</loc>
+    <loc>https://sawalhi-dent.replit.app/ar/gum-treatment-ramallah.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sawalhi-dent.replit.app/ar/gum-treatment-ramallah.html"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://sawalhi-dent.replit.app/he/gum-treatment-ramallah.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sawalhi-dent.replit.app/ramallah/emergency-dentist-ramallah</loc>
+    <loc>https://sawalhi-dent.replit.app/ar/emergency-dentist-ramallah.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sawalhi-dent.replit.app/ar/emergency-dentist-ramallah.html"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://sawalhi-dent.replit.app/he/emergency-dentist-ramallah.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Hebrew Local SEO Pages -->
+  <url>
+    <loc>https://sawalhi-dent.replit.app/he/dentist-ramallah.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sawalhi-dent.replit.app/ar/dentist-ramallah.html"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://sawalhi-dent.replit.app/he/dentist-ramallah.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sawalhi-dent.replit.app/he/dental-clinic-ramallah.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sawalhi-dent.replit.app/ar/dental-clinic-ramallah.html"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://sawalhi-dent.replit.app/he/dental-clinic-ramallah.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sawalhi-dent.replit.app/he/dental-implants-ramallah.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sawalhi-dent.replit.app/ar/dental-implants-ramallah.html"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://sawalhi-dent.replit.app/he/dental-implants-ramallah.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sawalhi-dent.replit.app/he/implant-cost-ramallah.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sawalhi-dent.replit.app/ar/implant-cost-ramallah.html"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://sawalhi-dent.replit.app/he/implant-cost-ramallah.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sawalhi-dent.replit.app/he/orthodontics-ramallah.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sawalhi-dent.replit.app/ar/orthodontics-ramallah.html"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://sawalhi-dent.replit.app/he/orthodontics-ramallah.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sawalhi-dent.replit.app/he/teeth-whitening-ramallah.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sawalhi-dent.replit.app/ar/teeth-whitening-ramallah.html"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://sawalhi-dent.replit.app/he/teeth-whitening-ramallah.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sawalhi-dent.replit.app/he/hollywood-smile-ramallah.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sawalhi-dent.replit.app/ar/hollywood-smile-ramallah.html"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://sawalhi-dent.replit.app/he/hollywood-smile-ramallah.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sawalhi-dent.replit.app/he/root-canal-ramallah.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sawalhi-dent.replit.app/ar/root-canal-ramallah.html"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://sawalhi-dent.replit.app/he/root-canal-ramallah.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sawalhi-dent.replit.app/he/gum-treatment-ramallah.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sawalhi-dent.replit.app/ar/gum-treatment-ramallah.html"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://sawalhi-dent.replit.app/he/gum-treatment-ramallah.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sawalhi-dent.replit.app/he/emergency-dentist-ramallah.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sawalhi-dent.replit.app/ar/emergency-dentist-ramallah.html"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://sawalhi-dent.replit.app/he/emergency-dentist-ramallah.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

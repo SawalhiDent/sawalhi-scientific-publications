@@ -2,9 +2,10 @@ import { useLanguage } from "@/context/LanguageContext";
 import { Link } from "wouter";
 import { Phone, MapPin, Clock, Instagram, Facebook } from "lucide-react";
 import logoImg from "@assets/pp_1772668661989.png";
+import { localPageHref } from "@/pages/local/LocalSEOPage";
 
 export function Footer() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   const serviceLinks = [
     { href: "/services/implants", label: t.srv_implants },
@@ -13,12 +14,12 @@ export function Footer() {
   ];
 
   const localLinks = [
-    { href: "/ramallah/dentist-ramallah", label: t.local_dentist },
-    { href: "/ramallah/dental-implants-ramallah", label: t.srv_implants },
-    { href: "/ramallah/orthodontics-ramallah", label: t.srv_ortho },
-    { href: "/ramallah/teeth-whitening-ramallah", label: t.srv_cosmetic },
-    { href: "/ramallah/hollywood-smile-ramallah", label: t.hollywood_smile },
-    { href: "/ramallah/emergency-dentist-ramallah", label: t.local_emergency },
+    { href: localPageHref("dentist-ramallah", lang), label: t.local_dentist },
+    { href: localPageHref("dental-implants-ramallah", lang), label: t.srv_implants },
+    { href: localPageHref("orthodontics-ramallah", lang), label: t.srv_ortho },
+    { href: localPageHref("teeth-whitening-ramallah", lang), label: t.srv_cosmetic },
+    { href: localPageHref("hollywood-smile-ramallah", lang), label: t.hollywood_smile },
+    { href: localPageHref("emergency-dentist-ramallah", lang), label: t.local_emergency },
   ];
 
   const blogLinks = [
