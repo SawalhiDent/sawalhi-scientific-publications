@@ -3,26 +3,51 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { LanguageProvider } from "./context/LanguageContext";
+import { AppLayout } from "./components/layout/AppLayout";
 import NotFound from "@/pages/not-found";
+
+import Home from "@/pages/Home";
+import About from "@/pages/About";
+import Contact from "@/pages/Contact";
+import Implants from "@/pages/services/Implants";
+import Cosmetic from "@/pages/services/Cosmetic";
+import Orthodontics from "@/pages/services/Orthodontics";
+import BlogIndex from "@/pages/blog/Index";
+import BlogPost1 from "@/pages/blog/Post1";
+import BlogPost2 from "@/pages/blog/Post2";
 
 function Router() {
   return (
-    <Switch>
-      {/* Add pages below */}
-      {/* <Route path="/" component={Home}/> */}
-      {/* Fallback to 404 */}
-      <Route component={NotFound} />
-    </Switch>
+    <AppLayout>
+      <Switch>
+        <Route path="/" component={Home} />
+        <Route path="/about" component={About} />
+        <Route path="/contact" component={Contact} />
+        
+        <Route path="/services/implants" component={Implants} />
+        <Route path="/services/cosmetic" component={Cosmetic} />
+        <Route path="/services/orthodontics" component={Orthodontics} />
+        
+        <Route path="/blog" component={BlogIndex} />
+        <Route path="/blog/implant-cost-ramallah" component={BlogPost1} />
+        <Route path="/blog/hollywood-smile" component={BlogPost2} />
+        
+        <Route component={NotFound} />
+      </Switch>
+    </AppLayout>
   );
 }
 
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Router />
-      </TooltipProvider>
+      <LanguageProvider>
+        <TooltipProvider>
+          <Toaster />
+          <Router />
+        </TooltipProvider>
+      </LanguageProvider>
     </QueryClientProvider>
   );
 }
