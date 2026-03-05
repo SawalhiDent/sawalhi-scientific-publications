@@ -1,21 +1,37 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { AlertCircle } from "lucide-react";
+import { Link } from "wouter";
+import { useLanguage } from "@/context/LanguageContext";
+import { Home, Phone } from "lucide-react";
 
 export default function NotFound() {
-  return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
-      <Card className="w-full max-w-md mx-4">
-        <CardContent className="pt-6">
-          <div className="flex mb-4 gap-2">
-            <AlertCircle className="h-8 w-8 text-red-500" />
-            <h1 className="text-2xl font-bold text-gray-900">404 Page Not Found</h1>
-          </div>
+  const { t } = useLanguage();
 
-          <p className="mt-4 text-sm text-gray-600">
-            Did you forget to add the page to the router?
-          </p>
-        </CardContent>
-      </Card>
+  return (
+    <div className="pt-32 pb-24 min-h-[70vh] flex items-center justify-center" data-testid="not-found-page">
+      <div className="text-center max-w-lg mx-auto px-4">
+        <div className="text-8xl font-extrabold text-accent/20 mb-4">404</div>
+        <h1 className="text-3xl font-bold text-primary mb-4" data-testid="text-not-found-title">{t.not_found_title}</h1>
+        <p className="text-lg text-muted-foreground mb-8" data-testid="text-not-found-desc">{t.not_found_desc}</p>
+        <div className="flex flex-wrap justify-center gap-4">
+          <Link
+            href="/"
+            className="bg-primary text-white px-8 py-3 rounded-full font-bold shadow-lg hover:-translate-y-0.5 transition-all flex items-center gap-2"
+            data-testid="link-go-home"
+          >
+            <Home className="w-5 h-5" />
+            {t.go_home}
+          </Link>
+          <a
+            href="https://wa.me/970590000000"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-[#25D366] text-white px-8 py-3 rounded-full font-bold shadow-lg hover:-translate-y-0.5 transition-all flex items-center gap-2"
+            data-testid="link-whatsapp-404"
+          >
+            <Phone className="w-5 h-5" />
+            {t.whatsapp_book}
+          </a>
+        </div>
+      </div>
     </div>
   );
 }

@@ -16,6 +16,10 @@ import Orthodontics from "@/pages/services/Orthodontics";
 import BlogIndex from "@/pages/blog/Index";
 import BlogPost1 from "@/pages/blog/Post1";
 import BlogPost2 from "@/pages/blog/Post2";
+import BlogPost3 from "@/pages/blog/Post3";
+import BlogPost4 from "@/pages/blog/Post4";
+import BlogPost5 from "@/pages/blog/Post5";
+import LocalSEOPage from "@/pages/local/LocalSEOPage";
 
 function Router() {
   return (
@@ -24,15 +28,20 @@ function Router() {
         <Route path="/" component={Home} />
         <Route path="/about" component={About} />
         <Route path="/contact" component={Contact} />
-        
+
         <Route path="/services/implants" component={Implants} />
         <Route path="/services/cosmetic" component={Cosmetic} />
         <Route path="/services/orthodontics" component={Orthodontics} />
-        
+
         <Route path="/blog" component={BlogIndex} />
         <Route path="/blog/implant-cost-ramallah" component={BlogPost1} />
         <Route path="/blog/hollywood-smile" component={BlogPost2} />
-        
+        <Route path="/blog/best-dentist-ramallah" component={BlogPost3} />
+        <Route path="/blog/is-implant-painful" component={BlogPost4} />
+        <Route path="/blog/braces-duration" component={BlogPost5} />
+
+        <Route path="/ramallah/:slug" component={LocalSEOPage} />
+
         <Route component={NotFound} />
       </Switch>
     </AppLayout>
