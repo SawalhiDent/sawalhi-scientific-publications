@@ -39,19 +39,19 @@ export default function Home() {
 
   const beforeAfterCases = [
     {
-      before: "https://images.unsplash.com/photo-1606265752439-1f18756aa5fc?w=400&h=300&fit=crop&q=60",
-      after: "https://images.unsplash.com/photo-1570612861542-284f4c12e75f?w=400&h=300&fit=crop&q=60&crop=faces",
+      before: "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=400&h=300&fit=crop&q=60",
+      after: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=400&h=300&fit=crop&q=60",
       label: lang === "ar" ? "زراعة أسنان" : "השתלת שיניים",
     },
     {
-      before: "https://images.unsplash.com/photo-1445527815600-3f5aa7e41f6b?w=400&h=300&fit=crop&q=60&crop=faces",
-      after: "https://images.unsplash.com/photo-1581585090034-995b0a28ab64?w=400&h=300&fit=crop&q=60",
+      before: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=400&h=300&fit=crop&q=60",
+      after: "https://images.unsplash.com/photo-1542596768-5d1d21f1cf98?w=400&h=300&fit=crop&q=60&crop=faces",
       label: lang === "ar" ? "ابتسامة هوليود" : "חיוך הוליוודי",
     },
     {
-      before: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=400&h=300&fit=crop&q=60",
-      after: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=400&h=300&fit=crop&q=60",
-      label: lang === "ar" ? "تبييض الأسنان" : "הלבנת שיניים",
+      before: "https://images.unsplash.com/photo-1626908013943-df94de54984c?w=400&h=300&fit=crop&q=60",
+      after: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=400&h=300&fit=crop&q=60",
+      label: lang === "ar" ? "تبييض الأسنان" : "הלبנת שיניים",
     },
   ];
 
