@@ -32,13 +32,13 @@ export function localBusinessSchema(lang: "ar" | "he") {
       ? "عيادة د. محمد صوالحي التخصصية لطب وزراعة الأسنان في رام الله"
       : "מרפאת ד״ר מוחמד סוואלחי לרפואת שיניים והשתלות ברמאללה",
     url: typeof window !== "undefined" ? window.location.origin : "",
-    telephone: "+970590000000",
+    telephone: "+970598703536",
     address: {
       "@type": "PostalAddress",
       addressLocality: lang === "ar" ? "رام الله" : "רמאללה",
       addressCountry: lang === "ar" ? "فلسطين" : "פלסטין",
     },
-    openingHours: "Sa-Th 09:00-18:00",
+    openingHours: ["Sa 11:00-21:00", "Mo 11:00-21:00", "Th 11:00-21:00"],
     priceRange: "$$",
     image: "",
     areaServed: {

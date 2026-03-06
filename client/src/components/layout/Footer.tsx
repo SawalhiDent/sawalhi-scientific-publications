@@ -56,7 +56,7 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-4 h-4 text-accent shrink-0" />
-                <a href="tel:+970590000000" dir="ltr" className="hover:text-accent transition-colors">{t.phone}</a>
+                <a href="tel:+970598703536" dir="ltr" className="hover:text-accent transition-colors">{t.phone}</a>
               </li>
               <li className="flex items-center gap-3">
                 <Clock className="w-4 h-4 text-accent shrink-0" />
@@ -123,7 +123,7 @@ export function Footer() {
             <div className="mt-8 p-4 bg-white/10 rounded-2xl">
               <p className="text-sm font-bold mb-2 text-white">{t.book_consultation}</p>
               <a
-                href="https://wa.me/970590000000"
+                href="https://wa.me/970598703536"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-[#25D366] text-white px-4 py-2 rounded-full font-bold text-sm flex items-center justify-center gap-2 hover:bg-[#20bd5a] transition-colors"

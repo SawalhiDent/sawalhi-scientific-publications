@@ -21,7 +21,7 @@ export default function NotFound() {
             {t.go_home}
           </Link>
           <a
-            href="https://wa.me/970590000000"
+            href="https://wa.me/970598703536"
             target="_blank"
             rel="noopener noreferrer"
             className="bg-[#25D366] text-white px-8 py-3 rounded-full font-bold shadow-lg hover:-translate-y-0.5 transition-all flex items-center gap-2"

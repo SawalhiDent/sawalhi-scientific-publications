@@ -82,7 +82,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <p className="font-bold text-sm text-muted-foreground">{t.contact_phone_label}</p>
-                  <a href="tel:+970590000000" className="font-semibold text-lg hover:text-accent transition-colors" dir="ltr" data-testid="link-phone">{t.phone}</a>
+                  <a href="tel:+970598703536" className="font-semibold text-lg hover:text-accent transition-colors" dir="ltr" data-testid="link-phone">{t.phone}</a>
                 </div>
               </li>
               <li className="flex items-center gap-4">
@@ -98,7 +98,7 @@ export default function Contact() {
 
             <div className="mt-6 flex flex-col gap-3">
               <a
-                href="https://wa.me/970590000000"
+                href="https://wa.me/970598703536"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-[#25D366] text-white px-6 py-3 rounded-full font-bold text-center flex items-center justify-center gap-2"
@@ -108,7 +108,7 @@ export default function Contact() {
                 {t.whatsapp_book}
               </a>
               <a
-                href="tel:+970590000000"
+                href="tel:+970598703536"
                 className="bg-primary text-white px-6 py-3 rounded-full font-bold text-center flex items-center justify-center gap-2"
                 data-testid="link-call-contact"
               >

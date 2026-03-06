@@ -13,7 +13,7 @@ export function CTASection() {
         <p className="text-white/80 text-lg mb-8">{t.final_cta_subtitle}</p>
         <div className="flex flex-wrap justify-center gap-4">
           <a
-            href="https://wa.me/970590000000"
+            href="https://wa.me/970598703536"
             target="_blank"
             rel="noopener noreferrer"
             className="bg-[#25D366] text-white px-8 py-3 rounded-full font-bold shadow-lg hover:-translate-y-0.5 transition-all flex items-center gap-2"
@@ -23,7 +23,7 @@ export function CTASection() {
             {t.whatsapp_book}
           </a>
           <a
-            href="tel:+970590000000"
+            href="tel:+970598703536"
             className="bg-white text-primary px-8 py-3 rounded-full font-bold shadow-lg hover:-translate-y-0.5 transition-all flex items-center gap-2"
             data-testid="cta-call"
           >
