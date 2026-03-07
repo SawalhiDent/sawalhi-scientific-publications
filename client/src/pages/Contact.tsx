@@ -2,7 +2,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { insertContactMessageSchema, type InsertContactMessage } from "@shared/schema";
+import { contactFormSchema, type ContactFormData } from "@/lib/contactSchema";
 import { useSubmitContact } from "@/hooks/use-contact";
 import { MapPin, Phone, Clock, Shield } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
@@ -15,12 +15,12 @@ export default function Contact() {
   const { toast } = useToast();
   const submitMutation = useSubmitContact();
 
-  const form = useForm<InsertContactMessage>({
-    resolver: zodResolver(insertContactMessageSchema),
+  const form = useForm<ContactFormData>({
+    resolver: zodResolver(contactFormSchema),
     defaultValues: { name: "", phone: "", message: "" }
   });
 
-  const onSubmit = (data: InsertContactMessage) => {
+  const onSubmit = (data: ContactFormData) => {
     submitMutation.mutate(data, {
       onSuccess: () => {
         toast({
