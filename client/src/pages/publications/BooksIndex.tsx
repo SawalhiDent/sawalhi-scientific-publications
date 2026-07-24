@@ -2,11 +2,11 @@ import { useState, useMemo } from "react";
 import { Link } from "wouter";
 import { Search, BookOpen, Users, Library, ChevronLeft, X } from "lucide-react";
 import { SEOHead } from "@/components/SEOHead";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { useLanguage } from "@/context/LanguageContext";
 import { publishedBooks } from "@/data/publications/books";
 import type { BookCategory } from "@/data/publications/types";
-import { LibraryCard, FeaturedCard, CATEGORY_LABELS } from "./components/LibraryCard";
+import { CATEGORY_LABELS, CATS_ORDERED } from "@/data/publications/categories";
+import { LibraryCard, FeaturedCard } from "./components/LibraryCard";
 
 type FilterCat = BookCategory | "all";
 
@@ -14,16 +14,10 @@ type FilterCat = BookCategory | "all";
 // Smart phase thresholds
 // Phase 1 (1–5):   صفحة واحدة مع بحث وفلاتر
 // Phase 2 (6–15):  آخر الإصدارات + أقسام حسب التخصص
-// Phase 3 (16+):   مكتبة كاملة مع تصنيفات متقدمة (نفس بنية المرحلة الثانية مع grid أكثر كثافة)
+// Phase 3 (16+):   مكتبة كاملة (نفس بنية الثانية، grid أكثف)
 // ─────────────────────────────────────────────────────────────────────────────
 const getPhase = (count: number) =>
   count <= 5 ? 1 : count <= 15 ? 2 : 3;
-
-const CATS_ORDERED: BookCategory[] = [
-  "implantology",
-  "orthodontics",
-  "esthetic-dentistry",
-];
 
 export default function BooksIndex() {
   const { t, lang } = useLanguage();
@@ -227,8 +221,8 @@ export default function BooksIndex() {
       {/* ═══════════════════════════════════════════════════════════════
           MAIN CONTENT
       ═══════════════════════════════════════════════════════════════ */}
-      <main className="bg-slate-50 min-h-[60vh]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <main className="bg-slate-50">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
           {/* ── Search results overlay (all phases) ── */}
           {isSearching ? (

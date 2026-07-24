@@ -1,26 +1,38 @@
 import { Link } from "wouter";
-import { BookOpen, Download, FileText } from "lucide-react";
+import { BookOpen, Download, FileText, Clock } from "lucide-react";
 import type { Book } from "@/data/publications/types";
 import { useLanguage } from "@/context/LanguageContext";
+import { CATEGORY_LABELS } from "@/data/publications/categories";
 
-export const CATEGORY_LABELS: Record<Book["category"], { ar: string; en: string }> = {
-  implantology:       { ar: "زراعة الأسنان",  en: "Implantology" },
-  orthodontics:       { ar: "تقويم الأسنان",  en: "Orthodontics" },
-  "esthetic-dentistry": { ar: "تجميل الأسنان", en: "Esthetic Dentistry" },
-};
+const MONTHS_AR = [
+  "يناير","فبراير","مارس","أبريل","مايو","يونيو",
+  "يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر",
+];
 
-/** بطاقة مكتبية أفقية — للمرحلة الأولى (عدد قليل من الكتب) */
+/** "2026-06-30" → "يونيو 2026" */
+function fmtMonthYear(iso: string): string {
+  const [year, month] = iso.split("-");
+  const m = parseInt(month, 10) - 1;
+  return `${MONTHS_AR[m] ?? ""} ${year}`;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LibraryCard — بطاقة مكتبية أفقية (المرحلة الأولى)
+// ─────────────────────────────────────────────────────────────────────────────
 export function LibraryCard({ book }: { book: Book }) {
   const { t } = useLanguage();
   const catLabel = CATEGORY_LABELS[book.category].ar;
+  // تسمية الإصدار: "الإصدار الأول" أو "v1.0" — تُعطي طابعاً علمياً بدلاً من "مجاني"
+  const editionLabel = book.edition ?? (book.version ? `v${book.version}` : null);
 
   return (
     <div className="group bg-white border border-slate-200 rounded-xl hover:border-primary/25 hover:shadow-md transition-all duration-200 overflow-hidden">
       <div className="flex">
-        {/* Cover */}
+
+        {/* ── Cover — تكبير ~10%: w-32 sm:w-40 ── */}
         <Link
           href={`/publications/books/${book.slug}`}
-          className="shrink-0 w-28 sm:w-36 bg-primary/5"
+          className="shrink-0 w-32 sm:w-40 bg-primary/5"
           aria-label={book.titleAr}
         >
           {book.coverImage ? (
@@ -29,31 +41,27 @@ export function LibraryCard({ book }: { book: Book }) {
               alt={book.titleAr}
               loading="lazy"
               className="w-full h-full object-cover group-hover:opacity-95 transition-opacity"
-              style={{ minHeight: 140 }}
-              width={144}
-              height={192}
+              style={{ minHeight: 156 }}
+              width={160}
+              height={213}
             />
           ) : (
-            <div
-              className="w-full h-full flex items-center justify-center"
-              style={{ minHeight: 140 }}
-            >
+            <div className="w-full h-full flex items-center justify-center" style={{ minHeight: 156 }}>
               <BookOpen className="w-10 h-10 text-primary/20" />
             </div>
           )}
         </Link>
 
-        {/* Content */}
+        {/* ── Content ── */}
         <div className="flex flex-col flex-1 p-4 sm:p-5 min-w-0">
+
           {/* Category + series */}
           <div className="flex items-center gap-2 mb-2 flex-wrap">
             <span className="text-xs font-semibold text-accent tracking-wide uppercase">
               {catLabel}
             </span>
             {book.seriesName && (
-              <span className="text-xs text-muted-foreground">
-                · {book.seriesName}
-              </span>
+              <span className="text-xs text-muted-foreground">· {book.seriesName}</span>
             )}
           </div>
 
@@ -71,12 +79,20 @@ export function LibraryCard({ book }: { book: Book }) {
             </p>
           )}
 
-          {/* Short desc */}
-          <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2 flex-1">
-            {book.shortDescriptionAr}
-          </p>
+          {/* Description — 3 أسطر مع "اقرأ المزيد" */}
+          <div className="flex-1">
+            <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">
+              {book.shortDescriptionAr}
+            </p>
+            <Link
+              href={`/publications/books/${book.slug}`}
+              className="text-xs text-accent hover:underline mt-0.5 inline-block"
+            >
+              {t.pub_read_more ?? "اقرأ المزيد ←"}
+            </Link>
+          </div>
 
-          {/* Meta row */}
+          {/* ── Meta row — نظيف وبدون تكرار ── */}
           <div className="flex items-center gap-3 mt-3 text-xs text-muted-foreground flex-wrap">
             {book.pageCount && (
               <span className="flex items-center gap-1">
@@ -84,17 +100,22 @@ export function LibraryCard({ book }: { book: Book }) {
                 {book.pageCount} {t.pub_pages}
               </span>
             )}
-            {book.language && <span>{book.language}</span>}
-            <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 text-xs font-semibold px-2 py-0.5 rounded-full">
-              {t.pub_free_label ?? "إصدار مجاني"}
-            </span>
+            {book.updatedAt && (
+              <span className="flex items-center gap-1">
+                <Clock className="w-3 h-3 shrink-0" />
+                {fmtMonthYear(book.updatedAt)}
+              </span>
+            )}
+            {editionLabel && (
+              <span className="text-slate-400 font-medium">{editionLabel}</span>
+            )}
           </div>
 
-          {/* Actions */}
+          {/* ── Actions — "قراءة" هو الفعل الأساسي، PDF أخف وضوحاً ── */}
           <div className="flex items-center gap-4 mt-3">
             <Link
               href={`/publications/books/${book.slug}`}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-primary hover:bg-primary/90 px-3 py-1.5 rounded-lg transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-primary hover:bg-primary/90 px-3.5 py-1.5 rounded-lg transition-colors"
             >
               <BookOpen className="w-3.5 h-3.5" />
               {t.pub_read ?? "قراءة"}
@@ -103,23 +124,28 @@ export function LibraryCard({ book }: { book: Book }) {
               <a
                 href={book.pdfUrl}
                 download
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-primary border border-slate-200 hover:border-primary/30 px-3 py-1.5 rounded-lg transition-colors"
+                title={book.pdfSizeMB ? `تحميل PDF · ${book.pdfSizeMB} MB` : "تحميل PDF"}
+                className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-primary transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />
-                {book.pdfSizeMB ? `PDF (${book.pdfSizeMB} MB)` : "تحميل PDF"}
+                PDF
               </a>
             )}
           </div>
+
         </div>
       </div>
     </div>
   );
 }
 
-/** بطاقة مميزة أكبر — لقسم "آخر الإصدارات" في المرحلة الثانية */
+// ─────────────────────────────────────────────────────────────────────────────
+// FeaturedCard — بطاقة مميزة عمودية (المرحلة الثانية: "آخر الإصدارات")
+// ─────────────────────────────────────────────────────────────────────────────
 export function FeaturedCard({ book }: { book: Book }) {
   const { t } = useLanguage();
   const catLabel = CATEGORY_LABELS[book.category].ar;
+  const editionLabel = book.edition ?? (book.version ? `v${book.version}` : null);
 
   return (
     <div className="group bg-white border border-slate-200 rounded-2xl hover:border-primary/25 hover:shadow-lg transition-all duration-200 overflow-hidden flex flex-col">
@@ -159,13 +185,14 @@ export function FeaturedCard({ book }: { book: Book }) {
           {book.shortDescriptionAr}
         </p>
         <div className="flex items-center justify-between mt-4">
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+          <div className="flex items-center gap-3 text-xs text-muted-foreground">
             {book.pageCount && (
               <span className="flex items-center gap-1">
                 <FileText className="w-3 h-3" />
                 {book.pageCount} {t.pub_pages}
               </span>
             )}
+            {editionLabel && <span className="text-slate-400">{editionLabel}</span>}
           </div>
           <Link
             href={`/publications/books/${book.slug}`}

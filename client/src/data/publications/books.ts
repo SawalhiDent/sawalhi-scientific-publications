@@ -153,3 +153,41 @@ export const bookBySlug = (slug: string): Book | undefined =>
 /** تصنيف الكتب حسب الفئة */
 export const booksByCategory = (cat: Book["category"]): Book[] =>
   publishedBooks().filter((b) => b.category === cat);
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Sorting utilities — بنية تحتية للتوسع مستقبلاً (Scientific Archive)
+// تدعم: حسب التخصص، السلسلة، تاريخ النشر، آخر تحديث
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** الكتب المنشورة مرتبة حسب تاريخ النشر (الأحدث أولاً) */
+export const booksSortedByDate = (): Book[] =>
+  publishedBooks().sort((a, b) =>
+    (b.publicationDate ?? "").localeCompare(a.publicationDate ?? ""),
+  );
+
+/** الكتب المنشورة مرتبة حسب آخر تحديث (الأحدث أولاً) */
+export const booksSortedByUpdated = (): Book[] =>
+  publishedBooks().sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+
+/** تجميع الكتب حسب السلسلة — قيمة "_none" للكتب بلا سلسلة */
+export const booksBySeries = (): Map<string, Book[]> => {
+  const map = new Map<string, Book[]>();
+  for (const book of publishedBooks()) {
+    const key = book.seriesName ?? "_none";
+    if (!map.has(key)) map.set(key, []);
+    map.get(key)!.push(book);
+  }
+  return map;
+};
+
+/** الكتب المنشورة مجمعة حسب سنة النشر (الأحدث أولاً) */
+export const booksByYear = (): Map<string, Book[]> => {
+  const map = new Map<string, Book[]>();
+  for (const book of publishedBooks()) {
+    const year = (book.publicationDate ?? "").slice(0, 4) || "unknown";
+    if (!map.has(year)) map.set(year, []);
+    map.get(year)!.push(book);
+  }
+  // ترتيب تنازلي حسب السنة
+  return new Map([...map.entries()].sort((a, b) => b[0].localeCompare(a[0])));
+};
