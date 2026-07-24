@@ -1,1 +1,2 @@
 - [Publications Section](publications-section.md) — قسم المؤلفات العلمية مُضاف كـ SPA routes داخل الموقع الحالي؛ البيانات في data/publications/
+- [Book Page Design](book-page-design.md) — BookPage.tsx يستخدم التصميم المعتمد (Book Experience Polish)؛ لا Sidebar، لا sticky strip، Hero مختصر، تسلسل محدد

@@ -81,12 +81,18 @@
     <priority>0.7</priority>
     <lastmod>2026-07-24</lastmod>
   </url>
+  <!-- Books — يُضاف كتاب جديد هنا بعد كل إصدار -->
+  <url>
+    <loc>https://sawalhident.com/publications/books/diagnostic-records-mastery</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-06-30</lastmod>
+  </url>
   <!--
-    ملاحظة: إضافة روابط الكتب إلى Sitemap تتم يدويًا.
-    بعد نشر كتاب جديد (status: 'published')، انسخ الكتلة أدناه وعدّل [book-slug] و YYYY-MM-DD:
+    لإضافة كتاب جديد، انسخ الكتلة أعلاه وعدّل [book-slug] و YYYY-MM-DD:
 
     <url>
-      <loc>https://sawalhi-dent.replit.app/publications/books/[book-slug]</loc>
+      <loc>https://sawalhident.com/publications/books/[book-slug]</loc>
       <changefreq>monthly</changefreq>
       <priority>0.9</priority>
       <lastmod>YYYY-MM-DD</lastmod>

@@ -3,7 +3,14 @@ export type BookStatus = 'published' | 'draft' | 'coming-soon';
 
 export interface TocEntry {
   title: string;
+  titleEn?: string;
   page?: number;
+}
+
+export interface ChangelogEntry {
+  version: string;
+  date: string;
+  descriptionAr: string;
 }
 
 export interface Book {
@@ -13,25 +20,30 @@ export interface Book {
   titleEn: string;
   subtitleAr?: string;
   subtitleEn?: string;
+  seriesName?: string;               // اسم السلسلة (اختياري)
   shortDescriptionAr: string;
+  openingParagraphAr?: string;       // فقرة افتتاحية تظهر بعد Hero مباشرة
+  quoteAr?: string;                  // اقتباس مميز من الكتاب لـ Quote Box
   fullDescriptionAr: string;
-  coverImage: string;            // relative to /publications/covers/ or full URL
-  pdfUrl: string;                // relative to /publications/pdfs/ or full URL
+  coverImage: string;                // /publications/covers/ or full URL
+  pdfUrl: string;                    // /publications/pdfs/ or full URL
   pdfSizeMB?: number;
   previewImages?: string[];
   authorId: string;
   category: BookCategory;
   language: string;
   pageCount?: number;
-  publicationDate?: string;      // ISO date string
+  publicationDate?: string;          // ISO date string
   edition?: string;
+  version?: string;                  // e.g. "1.0"
+  changelog?: ChangelogEntry[];
   targetAudienceAr: string;
   learningObjectivesAr: string[];
   tableOfContents: TocEntry[];
   keywords: string[];
   relatedBookIds?: string[];
   status: BookStatus;
-  updatedAt: string;             // ISO date string
+  updatedAt: string;                 // ISO date string
 }
 
 export interface Author {
@@ -43,5 +55,6 @@ export interface Author {
   bioAr: string;
   photo: string;
   specializationsAr: string[];
+  credentialsAr?: string[];          // مؤهلات وشهادات
   clinicUrl?: string;
 }

@@ -24,8 +24,6 @@ import PublicationsIndex from "@/pages/publications/PublicationsIndex";
 import BooksIndex from "@/pages/publications/BooksIndex";
 import BookPage from "@/pages/publications/BookPage";
 import AuthorPage from "@/pages/publications/AuthorPage";
-import BookPageTemplate from "@/pages/publications/BookPageTemplate";
-
 function Router() {
   return (
     <AppLayout>
@@ -49,8 +47,6 @@ function Router() {
         <Route path="/publications/books" component={BooksIndex} />
         <Route path="/publications/books/:slug" component={BookPage} />
         <Route path="/publications/author/mohamed-sawalhi" component={AuthorPage} />
-        {/* Template preview — يُحذف بعد الموافقة على التصميم */}
-        <Route path="/publications/template-preview" component={BookPageTemplate} />
 
         <Route path="/ar/:page" component={LocalSEOPage} />
         <Route path="/he/:page" component={LocalSEOPage} />
