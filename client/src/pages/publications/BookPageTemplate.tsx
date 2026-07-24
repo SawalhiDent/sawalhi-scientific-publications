@@ -35,6 +35,10 @@ const P = {
   subtitleAr: "المرجع الشامل للتخطيط الجراحي الرقمي المبني على الأدلة",
   shortDescriptionAr:
     "منهجية متكاملة تأخذك من التاريخ المرضي حتى صورة CBCT وخطة العلاج الجراحي — بأسلوب عملي قابل للتطبيق الفوري في العيادة.",
+  openingParagraphAr:
+    "يسدّ هذا الكتاب فجوة حقيقية في المراجع العربية المتخصصة: منهجية موحّدة وقابلة للتطبيق الفوري في التشخيص قبل الزراعة، دون الحاجة إلى معدات متخصصة أو بروتوكولات معقّدة. كتبه طبيب يعمل في العيادة يومياً، لأطباء يعملون في العيادة يومياً.",
+  quoteAr:
+    "الاختلاف بين طبيب وآخر لا يُقاس بعدد الحالات التي أجراها، بل بدقة القرار الذي يتخذه قبل أن يمسك المشرط.",
   whyThisBook: [
     "يسدّ هذا الكتاب فجوة حقيقية في المراجع العربية المتخصصة بتقديم منهجية موحّدة وقابلة للتطبيق الفوري، دون الحاجة إلى معدات متخصصة أو بروتوكولات معقّدة.",
     "ستخرج من هذا الكتاب بأدوات عملية: نماذج توثيق، قوائم مراجعة، وخوارزميات قرار تساعدك على اتخاذ قرارات علاجية واثقة ومبنية على الأدلة.",
@@ -96,7 +100,7 @@ const AUTHOR = {
 function BookCoverMockup({ size = "lg" }: { size?: "lg" | "sm" }) {
   const isLg = size === "lg";
   return (
-    <div className={`relative ${isLg ? "w-64 sm:w-72 lg:w-80" : "w-28"} mx-auto`}>
+    <div className={`relative ${isLg ? "w-72 sm:w-84 lg:w-96" : "w-28"} mx-auto`}>
       {/* Shadow beneath the book */}
       <div className="absolute -bottom-4 left-8 right-4 h-8 bg-black/20 blur-xl rounded-full" />
 
@@ -162,7 +166,7 @@ function BookCoverMockup({ size = "lg" }: { size?: "lg" | "sm" }) {
 
       {/* Free badge */}
       <div className="absolute top-3 end-3 z-20 bg-accent text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow-md">
-        مجاني
+        إصدار مجاني
       </div>
     </div>
   );
@@ -322,10 +326,12 @@ export default function BookPageTemplate() {
             {/* Info */}
             <div className="flex-1 flex flex-col gap-6 text-center lg:text-start">
 
-              {/* Series badge */}
+              {/* Series badge — bilingual */}
               <div className="flex justify-center lg:justify-start">
-                <span className="inline-flex items-center gap-1.5 border border-accent/30 text-accent text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full">
-                  {P.seriesBadge}
+                <span className="inline-flex items-center gap-2 border border-accent/30 text-accent text-xs font-semibold px-3 py-1 rounded-full">
+                  <span>سلسلة Clinical Mastery</span>
+                  <span className="text-accent/35 select-none">|</span>
+                  <span className="tracking-widest uppercase font-medium opacity-75">Clinical Mastery Series</span>
                 </span>
               </div>
 
@@ -359,6 +365,41 @@ export default function BookPageTemplate() {
                 </a>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════
+          OPENING — فقرة افتتاحية + اقتباس
+          مباشرة بعد Hero، قبل أي بيانات — تُقنع القارئ بالقيمة
+      ══════════════════════════════════════════════════════ */}
+      <section className="bg-primary/3 border-b border-primary/8">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+          <div className="max-w-2xl">
+            {/* Section label */}
+            <p className="text-xs font-semibold text-accent uppercase tracking-widest mb-4">لماذا هذا الكتاب؟</p>
+
+            {/* Opening paragraph */}
+            <p className="text-[17px] text-primary/80 leading-relaxed mb-10">
+              {P.openingParagraphAr}
+            </p>
+
+            {/* Quote Box */}
+            <blockquote className="relative border-r-4 border-accent bg-white rounded-xl px-7 py-6 shadow-sm">
+              {/* Decorative quote mark */}
+              <span
+                className="absolute top-3 start-5 text-6xl text-accent/15 font-serif leading-none select-none pointer-events-none"
+                aria-hidden="true"
+              >
+                "
+              </span>
+              <p className="text-[16px] font-semibold text-primary leading-relaxed relative z-10 pt-3">
+                {P.quoteAr}
+              </p>
+              <footer className="mt-4 text-sm text-muted-foreground font-medium">
+                — {AUTHOR.nameAr}، من مقدمة الكتاب
+              </footer>
+            </blockquote>
           </div>
         </div>
       </section>
