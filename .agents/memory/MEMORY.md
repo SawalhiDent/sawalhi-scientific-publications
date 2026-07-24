@@ -1,0 +1,1 @@
+- [Publications Section](publications-section.md) — قسم المؤلفات العلمية مُضاف كـ SPA routes داخل الموقع الحالي؛ البيانات في data/publications/

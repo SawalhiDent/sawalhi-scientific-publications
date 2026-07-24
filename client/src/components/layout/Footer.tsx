@@ -118,6 +118,14 @@ export function Footer() {
               <li><Link href="/about" className="hover:text-accent transition-colors">{t.nav_about}</Link></li>
               <li><Link href="/contact" className="hover:text-accent transition-colors">{t.nav_contact}</Link></li>
               <li><Link href="/blog" className="hover:text-accent transition-colors">{t.nav_blog}</Link></li>
+              <li>
+                <Link href="/publications" className="hover:text-accent transition-colors flex items-center gap-2">
+                  <span className="text-accent text-xs font-bold border border-accent/40 px-1.5 rounded">
+                    {t.pub_free}
+                  </span>
+                  {t.pub_nav}
+                </Link>
+              </li>
             </ul>
 
             <div className="mt-8 p-4 bg-white/10 rounded-2xl">

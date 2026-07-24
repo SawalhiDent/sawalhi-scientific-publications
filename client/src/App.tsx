@@ -20,6 +20,10 @@ import BlogPost3 from "@/pages/blog/Post3";
 import BlogPost4 from "@/pages/blog/Post4";
 import BlogPost5 from "@/pages/blog/Post5";
 import LocalSEOPage from "@/pages/local/LocalSEOPage";
+import PublicationsIndex from "@/pages/publications/PublicationsIndex";
+import BooksIndex from "@/pages/publications/BooksIndex";
+import BookPage from "@/pages/publications/BookPage";
+import AuthorPage from "@/pages/publications/AuthorPage";
 
 function Router() {
   return (
@@ -39,6 +43,11 @@ function Router() {
         <Route path="/blog/best-dentist-ramallah" component={BlogPost3} />
         <Route path="/blog/is-implant-painful" component={BlogPost4} />
         <Route path="/blog/braces-duration" component={BlogPost5} />
+
+        <Route path="/publications" component={PublicationsIndex} />
+        <Route path="/publications/books" component={BooksIndex} />
+        <Route path="/publications/books/:slug" component={BookPage} />
+        <Route path="/publications/author/mohamed-sawalhi" component={AuthorPage} />
 
         <Route path="/ar/:page" component={LocalSEOPage} />
         <Route path="/he/:page" component={LocalSEOPage} />

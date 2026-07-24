@@ -22,6 +22,7 @@ export function Navbar() {
     { href: "/services/implants", label: t.nav_services },
     { href: "/about", label: t.nav_about },
     { href: "/blog", label: t.nav_blog },
+    { href: "/publications", label: t.pub_nav, highlight: true },
     { href: "/contact", label: t.nav_contact },
   ];
 
@@ -56,8 +57,10 @@ export function Navbar() {
                 key={link.href} 
                 href={link.href}
                 className={`font-semibold text-sm transition-colors hover:text-accent ${
-                  location === link.href ? "text-accent" : isScrolled ? "text-primary/80" : "text-primary"
-                }`}
+                  location === link.href || location.startsWith(link.href + "/")
+                    ? "text-accent"
+                    : isScrolled ? "text-primary/80" : "text-primary"
+                } ${link.highlight ? "border-b-2 border-accent/40 pb-0.5" : ""}`}
               >
                 {link.label}
               </Link>
@@ -110,7 +113,11 @@ export function Navbar() {
                   key={link.href} 
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="px-4 py-3 rounded-xl hover:bg-primary/5 font-semibold text-primary"
+                  className={`px-4 py-3 rounded-xl font-semibold text-primary ${
+                    link.highlight
+                      ? "hover:bg-accent/10 text-accent border border-accent/20"
+                      : "hover:bg-primary/5"
+                  }`}
                 >
                   {link.label}
                 </Link>
