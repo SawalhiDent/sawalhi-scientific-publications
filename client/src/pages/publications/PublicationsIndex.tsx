@@ -100,7 +100,11 @@ export default function PublicationsIndex() {
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between mb-10">
-            <h2 className="text-2xl font-bold text-primary">{t.pub_all_books}</h2>
+            <h2 className="text-2xl font-bold text-primary">
+              {books.length > 0
+                ? (lang === "ar" ? "آخر الإصدارات" : "גרסאות אחרונות")
+                : t.pub_all_books}
+            </h2>
             {books.length > 0 && (
               <Link href="/publications/books" className="text-accent hover:underline font-semibold text-sm flex items-center gap-1">
                 {t.pub_all_books}

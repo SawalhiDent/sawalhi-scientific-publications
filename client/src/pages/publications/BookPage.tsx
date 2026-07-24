@@ -8,7 +8,7 @@ import { SEOHead } from "@/components/SEOHead";
 import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { useLanguage } from "@/context/LanguageContext";
-import { bookBySlug, BOOKS } from "@/data/publications/books";
+import { publishedBookBySlug, publishedBooks } from "@/data/publications/books";
 import { AUTHORS } from "@/data/publications/author";
 import { BookCard } from "./components/BookCard";
 import { bookSchema, personSchema } from "@/lib/publicationSchema";
@@ -22,10 +22,12 @@ const CATEGORY_LABELS: Record<string, { ar: string; he: string }> = {
 export default function BookPage() {
   const { slug } = useParams<{ slug: string }>();
   const { t, lang } = useLanguage();
-  const book = bookBySlug(slug ?? "");
+  // publishedBookBySlug — يُعيد فقط الكتب المنشورة.
+  // الكتب ذات status 'draft' أو 'coming-soon' لا تُعاد → تُعرض صفحة 404.
+  const book = publishedBookBySlug(slug ?? "");
   const baseUrl = typeof window !== "undefined" ? window.location.origin : "";
 
-  // Not found
+  // كتاب غير موجود أو غير منشور → 404
   if (!book) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-6 pt-24">
@@ -39,42 +41,15 @@ export default function BookPage() {
     );
   }
 
-  // Draft — noindex state
-  if (book.status === "draft" || book.status === "coming-soon") {
-    return (
-      <>
-        <SEOHead
-          title={`${book.titleAr} – ${lang === "ar" ? "قريبًا" : "בקרוב"}`}
-          description={lang === "ar" ? "هذا الكتاب قيد الإعداد وسيُنشر قريبًا." : "ספר זה בהכנה ויפורסם בקרוב."}
-          path={`/publications/books/${book.slug}`}
-        />
-        {/* noindex for drafts */}
-        {typeof document !== "undefined" && (() => {
-          let el = document.querySelector('meta[name="robots"]') as HTMLMetaElement;
-          if (!el) { el = document.createElement("meta"); el.name = "robots"; document.head.appendChild(el); }
-          el.content = "noindex,follow";
-          return null;
-        })()}
-        <div className="min-h-screen flex flex-col items-center justify-center gap-6 pt-24">
-          <BookOpen className="w-16 h-16 text-muted-foreground" />
-          <h1 className="text-2xl font-bold text-primary">{book.titleAr}</h1>
-          <p className="text-muted-foreground">{lang === "ar" ? "هذا الكتاب قيد الإعداد وسيُنشر قريبًا." : "ספר זה בהכנה ויפורסם בקרוב."}</p>
-          <Link href="/publications/books" className="text-accent hover:underline font-semibold">
-            {t.pub_back_to_books}
-          </Link>
-        </div>
-      </>
-    );
-  }
-
   const author = AUTHORS[book.authorId];
   const catLabel = CATEGORY_LABELS[book.category]?.[lang] ?? book.category;
   const pageUrl = `${baseUrl}/publications/books/${book.slug}`;
 
-  // Related books
+  // الكتب المرتبطة — من الكتب المنشورة فقط
+  const allPublished = publishedBooks();
   const related = (book.relatedBookIds ?? [])
-    .map((id) => BOOKS.find((b) => b.id === id && b.status === "published"))
-    .filter(Boolean) as typeof BOOKS;
+    .map((id) => allPublished.find((b) => b.id === id))
+    .filter(Boolean) as ReturnType<typeof publishedBooks>;
 
   const handleShare = async () => {
     if (navigator.share) {

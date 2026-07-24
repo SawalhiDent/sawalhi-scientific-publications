@@ -57,7 +57,18 @@ export const BOOKS: Book[] = [
 export const publishedBooks = (): Book[] =>
   BOOKS.filter((b) => b.status === "published");
 
-/** كتاب بالـ slug */
+/**
+ * كتاب منشور بالـ slug — للواجهة العامة فقط.
+ * الكتب ذات status 'draft' أو 'coming-soon' لا تُعاد، مما يجعل الصفحة تُظهر 404.
+ */
+export const publishedBookBySlug = (slug: string): Book | undefined =>
+  BOOKS.find((b) => b.slug === slug && b.status === "published");
+
+/**
+ * bookBySlug — يعيد أي كتاب بصرف النظر عن حالته.
+ * للاستخدام الداخلي فقط (أدوات الإدارة). لا تستخدمه في الواجهة العامة.
+ * @internal
+ */
 export const bookBySlug = (slug: string): Book | undefined =>
   BOOKS.find((b) => b.slug === slug);
 

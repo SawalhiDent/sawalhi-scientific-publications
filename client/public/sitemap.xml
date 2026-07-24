@@ -82,7 +82,9 @@
     <lastmod>2026-07-24</lastmod>
   </url>
   <!--
-    عند نشر كتاب جديد بـ status: 'published'، أضف رابطه هنا:
+    ملاحظة: إضافة روابط الكتب إلى Sitemap تتم يدويًا.
+    بعد نشر كتاب جديد (status: 'published')، انسخ الكتلة أدناه وعدّل [book-slug] و YYYY-MM-DD:
+
     <url>
       <loc>https://sawalhi-dent.replit.app/publications/books/[book-slug]</loc>
       <changefreq>monthly</changefreq>
