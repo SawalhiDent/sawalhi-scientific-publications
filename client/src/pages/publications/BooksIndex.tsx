@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Link } from "wouter";
 import { Search, BookOpen, Users, Library, ChevronLeft, X } from "lucide-react";
 import { SEOHead } from "@/components/SEOHead";
@@ -23,7 +23,12 @@ export default function BooksIndex() {
   const { t, lang } = useLanguage();
   const allBooks = useMemo(() => publishedBooks(), []);
   const [query, setQuery] = useState("");
-  const [activeFilter, setActiveFilter] = useState<FilterCat>("all");
+  const [activeFilter, setActiveFilter] = useState<FilterCat>(() => {
+    const p = new URLSearchParams(window.location.search).get("cat");
+    return (p && ["implantology", "orthodontics", "esthetic-dentistry"].includes(p))
+      ? (p as FilterCat)
+      : "all";
+  });
 
   const phase = getPhase(allBooks.length);
 

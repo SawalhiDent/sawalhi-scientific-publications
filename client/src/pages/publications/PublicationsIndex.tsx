@@ -170,10 +170,14 @@ export default function PublicationsIndex() {
               { label: t.pub_cat_orthodontics, Icon: OrthodonticsIcon,  slug: "orthodontics" },
               { label: t.pub_cat_esthetic,     Icon: EstheticIcon,      slug: "esthetic-dentistry" },
             ].map((cat) => (
-              <div key={cat.slug} className="p-6 rounded-2xl border border-primary/10 bg-primary/3 hover:border-accent/30 transition-colors flex flex-col items-center text-center">
-                <cat.Icon size={64} className="text-accent mb-4" />
-                <h3 className="font-bold text-primary">{cat.label}</h3>
-              </div>
+              <Link
+                key={cat.slug}
+                href={`/publications/books?cat=${cat.slug}`}
+                className="p-6 rounded-2xl border border-primary/10 bg-primary/3 hover:border-accent/30 hover:shadow-md transition-all flex flex-col items-center text-center group"
+              >
+                <cat.Icon size={64} className="text-accent mb-4 group-hover:scale-110 transition-transform duration-200" />
+                <h3 className="font-bold text-primary group-hover:text-accent transition-colors">{cat.label}</h3>
+              </Link>
             ))}
           </div>
         </div>
