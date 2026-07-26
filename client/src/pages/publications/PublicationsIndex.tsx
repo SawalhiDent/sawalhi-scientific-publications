@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { BookOpen, Download, ArrowLeft, User } from "lucide-react";
+import { ImplantIcon, OrthodonticsIcon, EstheticIcon } from "./components/DentalIcons";
 import { SEOHead } from "@/components/SEOHead";
 import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -165,12 +166,12 @@ export default function PublicationsIndex() {
           <p className="text-muted-foreground mb-8">{t.pub_coming_soon_desc}</p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {[
-              { label: t.pub_cat_implantology, icon: "🦷", slug: "implantology" },
-              { label: t.pub_cat_orthodontics, icon: "📐", slug: "orthodontics" },
-              { label: t.pub_cat_esthetic, icon: "✨", slug: "esthetic-dentistry" },
+              { label: t.pub_cat_implantology, Icon: ImplantIcon,       slug: "implantology" },
+              { label: t.pub_cat_orthodontics, Icon: OrthodonticsIcon,  slug: "orthodontics" },
+              { label: t.pub_cat_esthetic,     Icon: EstheticIcon,      slug: "esthetic-dentistry" },
             ].map((cat) => (
               <div key={cat.slug} className="p-6 rounded-2xl border border-primary/10 bg-primary/3 hover:border-accent/30 transition-colors">
-                <span className="text-3xl mb-3 block">{cat.icon}</span>
+                <cat.Icon size={40} className="text-accent mb-3" />
                 <h3 className="font-bold text-primary">{cat.label}</h3>
               </div>
             ))}
